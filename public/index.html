@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172432">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <title>ROMANO — Private Messages</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="phone">
+    <div class="status"><span id="clock">21:44</span><span>●●● ▰</span></div>
+    <section id="home" class="screen home-screen">
+      <div class="wallpaper">
+        <div class="date" id="date">Tuesday, December 1</div>
+        <div class="big-clock" id="bigClock">21:44</div>
+        <div class="notification" id="notification">
+          <div class="notif-icon">✈</div><div><b>Telegram · Romano</b><p>Ты там вообще живая?</p></div>
+        </div>
+      </div>
+      <div class="app-grid">
+        <button class="app-icon" data-app="telegram"><span class="icon telegram">➤</span><small>Telegram</small></button>
+        <button class="app-icon" data-app="instagram"><span class="icon instagram">◎</span><small>Instagram</small></button>
+        <button class="app-icon" data-app="notes"><span class="icon notes">▤</span><small>Заметки</small></button>
+        <button class="app-icon" data-app="settings"><span class="icon settings">⚙</span><small>Настройки</small></button>
+      </div>
+      <div class="home-hint">ROMANO'S WORLD · твой AU</div>
+    </section>
+
+    <section id="telegram" class="screen app-screen hidden">
+      <header class="chat-header">
+        <button class="back" data-home>‹</button>
+        <div class="avatar">R</div>
+        <div class="head-info"><b>Lovino Vargas</b><small id="online">в сети</small></div>
+        <button class="head-action" title="Звонок">⌕</button><button class="head-action">⋮</button>
+      </header>
+      <div class="chat-date">сегодня</div>
+      <div id="chat" class="chat-log" aria-live="polite"></div>
+      <div class="mood-row">
+        <label for="mood">Настроение:</label>
+        <select id="mood">
+          <option value="Обычное настроение">Обычное</option>
+          <option value="Более мягкое и заботливое настроение, но он всё ещё стесняется">Немного мягче</option>
+          <option value="Раздражён, вспыльчив, легко огрызается">Раздражён</option>
+          <option value="Смущён, старается скрыть симпатию за сарказмом">Смущён</option>
+        </select>
+      </div>
+      <form id="composer" class="composer">
+        <textarea id="message" rows="1" placeholder="Сообщение..." autocomplete="off"></textarea>
+        <button id="send" type="submit" aria-label="Отправить">➤</button>
+      </form>
+      <div class="typing hidden" id="typing">Романо печатает…</div>
+    </section>
+
+    <section id="instagram" class="screen app-screen hidden">
+      <header class="insta-header"><button class="back" data-home>‹</button><b>Instagram</b><span>＋　♡　➤</span></header>
+      <div class="profile">
+        <div class="avatar large">R</div>
+        <div class="stats"><b>17</b><small>публикаций</small></div>
+        <div class="stats"><b>824</b><small>подписчиков</small></div>
+        <div class="stats"><b>193</b><small>подписок</small></div>
+      </div>
+      <div class="bio"><b>romano_vargas</b><p>🇮🇹 Italia. Photography. Food.</p><p>Не трогайте мои помидоры.</p></div>
+      <div class="story-row">
+        <button class="story" data-story="food"><span>🍝</span><small>food</small></button>
+        <button class="story" data-story="estate"><span>☀️</span><small>estate</small></button>
+        <button class="story" data-story="me"><span>📸</span><small>me</small></button>
+      </div>
+      <div class="post-grid">
+        <button class="post-tile" data-post="pasta">🍅<small>pasta</small></button>
+        <button class="post-tile sea" data-post="sea">🌅<small>mare</small></button>
+        <button class="post-tile coffee" data-post="coffee">☕<small>morning</small></button>
+        <button class="post-tile flowers" data-post="flowers">🌻<small>estate</small></button>
+      </div>
+      <div class="insta-bottom"><button data-home>⌂</button><button>⌕</button><button>＋</button><button>♡</button><button>◉</button></div>
+    </section>
+
+    <section id="notes" class="screen app-screen hidden">
+      <header class="simple-header"><button class="back" data-home>‹</button><b>Заметки</b></header>
+      <textarea id="notesText" class="notes-area" placeholder="Запиши что-нибудь…"></textarea>
+      <small class="saved">Сохраняется автоматически на этом устройстве</small>
+    </section>
+
+    <section id="settings" class="screen app-screen hidden">
+      <header class="simple-header"><button class="back" data-home>‹</button><b>Настройки</b></header>
+      <div class="settings-content">
+        <h3>ROMANO: PRIVATE MESSAGES</h3>
+        <p>Slow burn · Modern AU · Hetalia</p>
+        <label>Имя для обращения (необязательно)</label>
+        <input id="userName" placeholder="Как Романо тебя называет?">
+        <label>История переписки</label>
+        <button id="clearChat" class="secondary-btn">Очистить чат</button>
+        <p id="apiStatus" class="api-status">Проверяем подключение…</p>
+        <small>API-ключ хранится только на сервере, не в браузере.</small>
+      </div>
+    </section>
+
+    <div class="bottom-bar"><button data-home aria-label="На главный экран"></button></div>
+  </main>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <button id="closeOverlay" class="close">✕</button>
+      <div id="overlayContent"></div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script>
+</body>
+</html>
