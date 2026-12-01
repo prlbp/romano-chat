@@ -1,0 +1,19 @@
+{
+  "name": "ROMANO: PRIVATE MESSAGES",
+  "short_name": "Romano",
+  "description": "AI-powered private chat with Romano",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111923",
+  "theme_color": "#172432",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

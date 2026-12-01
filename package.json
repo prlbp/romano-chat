@@ -1,0 +1,7 @@
+{
+  "name": "romano-private-messages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local AI-powered Hetalia Romano phone chat simulator",
+  "scripts": { "start": "node server.js" }
+}
